@@ -1,0 +1,11 @@
+# build output
+proxy/build/
+dist/
+setup/setup.res
+setup/version.h
+proxy/tests/*.dll
+setup/tests/*.dll
+
+# log service
+logserver/node_modules/
+logserver/.wrangler/
