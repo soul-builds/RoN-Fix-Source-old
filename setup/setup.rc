@@ -6,3 +6,4 @@
 103 RCDATA "../proxy/build/ronfix-update.dll"
 104 RCDATA "../proxy/build/dssl.dll"
 105 RCDATA "../release/ronfix.ini"
+#include "verinfo.rc" /* version information, written by tools/build-setup.ps1 */

@@ -46,12 +46,33 @@ powershell -ExecutionPolicy Bypass -File tools\run-thunk-tests.ps1
   service. GitHub Actions runs the same on every push.
 - **The setup test** (`tools\test-setup.ps1`) needs a Steam copy of the game, so it runs only on a developer PC.
 
-## Updates and signing
+## Releases
 
-- **How releases are checked:** the update manifest is signed with ECDSA P-256. The public keys are in
-  `proxy/update_keys.h`; the private keys are never in this repository. An installed copy only accepts files
-  listed in a manifest that one of those keys signed.
-- **Code signing:** Windows code signing (Authenticode) is not set up yet.
+Releases are built by the [release workflow](.github/workflows/release.yml) on a GitHub-hosted runner, from
+the source in this repository:
+
+1. It builds the four DLLs, which SignPath code-signs.
+2. It builds the setup around the signed DLLs, because the setup installs them, and SignPath signs the setup.
+3. It lists every file's SHA-256 in the update manifest.
+
+Every file carries version information (product "RoN-Fix", version = the release name).
+
+The update manifest is signed with ECDSA P-256 by the maintainer, outside GitHub. The public keys are in
+`proxy/update_keys.h`; the private keys are never in this repository. An installed copy only accepts files listed
+in a manifest that one of those keys signed. The signed release then goes to
+[RoN-Fix-Releases](https://github.com/soul-builds/RoN-Fix-Releases/releases).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [soul-builds](https://github.com/soul-builds)
+- Approvers: [soul-builds](https://github.com/soul-builds)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
+
+Status: applying to SignPath Foundation (November 2026). Releases up to 0.13 are not code-signed; signing starts
+with the first release after the project is accepted.
 
 ## What is not here
 

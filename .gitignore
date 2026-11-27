@@ -3,6 +3,7 @@ proxy/build/
 dist/
 setup/setup.res
 setup/version.h
+setup/verinfo.rc
 proxy/tests/*.dll
 setup/tests/*.dll
 
